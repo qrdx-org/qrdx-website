@@ -12,38 +12,38 @@ export default function ShieldingPage() {
         title="Asset shielding"
         actions={
           <>
-            <ButtonLink href="/whitepaper#8-asset-shielding-mechanism">Read the design</ButtonLink>
+            <ButtonLink href="/whitepaper#8-the-bridge">Read the design</ButtonLink>
             <ButtonLink href={docs.roadmap} variant="outline">
               Status and roadmap
             </ButtonLink>
           </>
         }
       >
-        Bringing assets from classical chains, such as ETH and BTC, onto QRDX where post-quantum keys secure them, and back again.
+        Bringing tokens from EVM chains, such as Ethereum, onto QRDX where post-quantum keys secure them, and back again.
       </PageHero>
 
       <Section>
         <div className="mx-auto max-w-3xl">
           <Note title="Not available yet" tone="warn">
-            Asset shielding is part of the whitepaper's design and is not live on testnet or mainnet. Nothing on this page can be used today. Be suspicious of anyone offering to shield your assets now.
+            Shielding is the whitepaper's bridge (§8). The node implements it, but it carries no assets on testnet and mainnet has not launched, so nothing on this page can be used today. It brings tokens from EVM chains; the Bitcoin and Solana bridges of earlier versions are not built. Be suspicious of anyone offering to shield your assets now.
           </Note>
         </div>
       </Section>
 
       <section className="border-y bg-card/30">
-        <Section title="The design" intro="From the QRDX whitepaper. Details may change before it ships.">
+        <Section title="The design" intro="From the QRDX whitepaper, v3.5. Details may change before it ships.">
           <div className="grid gap-4 md:grid-cols-2">
             <Feature icon={Link2} title="Lock on the origin chain">
-              An asset is locked on its own chain, and validators that follow that chain attest to the deposit.
+              A token is locked in the bridge's lockbox contract on its own chain. Validators holding two thirds of the stake attest the deposit, each from its own node of that chain, or anyone proves it against a head they attested.
             </Feature>
             <Feature icon={Coins} title="Mint a native token">
-              The shielded asset is a native QRDX token whose mint authority is the bridge: minted when the deposit is proven, held by a post-quantum account, tradable on the exchange.
+              The shielded asset is a native QRDX token minted by an authority no key controls, once per deposit and within daily and total limits: held by a post-quantum account, tradable on the exchange.
             </Feature>
             <Feature icon={ArrowDownUp} title="Redeem">
-              Burning the shielded token releases the original asset on its chain.
+              Burning the shielded token records a withdrawal, and a custodian multisig releases the original from the lockbox. A deposit QRDX will never mint is refunded.
             </Feature>
             <Feature icon={AlertOctagon} title="The Doomsday protocol">
-              A circuit breaker that would stop new classical-to-quantum shielding if a quantum computer demonstrably breaks ECDSA, while still letting holders bring shielded assets back.
+              If a canary key on a bridged chain is spent, proof that ECDSA is broken, or governance declares it, ECDSA stops counting on QRDX and the bridge stops minting and withdrawing. Accounts act through the post-quantum successors they named beforehand.
             </Feature>
           </div>
         </Section>

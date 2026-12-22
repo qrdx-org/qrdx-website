@@ -97,4 +97,18 @@ if [ -f "public/QRDX-Whitepaper-v3.2.md" ]; then
     generate_pdf "public/QRDX-Whitepaper-v3.2.md" "public/QRDX-Whitepaper-v3.2.pdf" "v3.2" "February 16, 2026"
 fi
 
+# Generate v3.4 PDF (if file exists)
+if [ -f "public/QRDX-Whitepaper-v3.4.md" ]; then
+    echo "---"
+    echo ""
+    generate_pdf "public/QRDX-Whitepaper-v3.4.md" "public/QRDX-Whitepaper-v3.4.pdf" "v3.4" "October 27, 2026"
+fi
+
+# Generate v3.5 PDF (if file exists)
+if [ -f "public/QRDX-Whitepaper-v3.5.md" ]; then
+    echo "---"
+    echo ""
+    generate_pdf "public/QRDX-Whitepaper-v3.5.md" "public/QRDX-Whitepaper-v3.5.pdf" "v3.5" "December 10, 2026"
+fi
+
 echo "Done! 🎉"

@@ -225,16 +225,16 @@ All pages share `Navigation` and `Footer` from `app/layout.tsx` (pages do not in
 | `/trade`, `/pools`, `/stake` | Product pages with live testnet data (markets, pools, validators) and links into the apps |
 | `/wallet` (`/wallet/create`) | QRDX Wallet (`components/pages/WalletPage.tsx`) |
 | `/wallet/funding` | Getting QRDX: testnet has no public faucet; mainnet not launched |
-| `/wallet/shielding` | Asset shielding: **planned**, from the whitepaper; clearly marked as not available |
+| `/wallet/shielding` | Asset shielding: the whitepaper's bridge (§8), built in the node but carrying no assets yet; clearly marked as not available |
 | `/network` | Testnet live: validators and delegation, staking and governance parameters, proposals, the Doomsday Protocol's state, blocks (`components/pages/NetworkPage.tsx`, `lib/network.ts`) |
 | `/explorer`, `/get-started`, `/services`, `/about`, `/docs`, `/contact` | Product overview, onboarding, what runs, mission, docs index, contact |
-| `/whitepaper` | Reader for `public/QRDX-Whitepaper-v3.2.md`; contents built from its headings |
+| `/whitepaper` | Reader for `public/QRDX-Whitepaper-v3.5.md`, copied from qrdx-node; contents built from its headings. A new version: copy it into `public/`, change `SOURCE`, `PDF` and `EARLIER` in `app/whitepaper/page.tsx`, add it to `scripts/generate-whitepaper-pdf.sh` and run `pnpm generate-pdf` |
 | `/terms`, `/privacy` | Legal (`components/LegalPage.tsx`). trade.qrdx.org asks visitors to accept the Terms and stores the Terms' date (`TERMS_VERSION` in qrdx-trade `lib/terms.ts`): change both when the Terms change |
 | `sitemap.xml`, `robots.txt`, share image, 404 | `app/sitemap.ts` (list a new page there), `app/robots.ts`, `app/og.png/route.tsx`, `app/not-found.tsx` |
 
 ## Content and data rules
 
-- **Say what is real.** Live means live on testnet; mainnet has not launched. Governance, the bridge, account control and multisig, QRDX names, and quantum migration with the Doomsday Protocol run on testnet (node 3.0.0). Whitepaper-only features (asset shielding beyond the bridge, wider chain adapters) are labelled planned. Check claims against qrdx-node, qrdx-trade and qrdx-wallet docs, and docs.qrdx.org.
+- **Say what is real.** Live means live on testnet; mainnet has not launched. Governance, the bridge, account control and multisig, QRDX names, and quantum migration with the Doomsday Protocol run on testnet (node 3.1.0); perps settle in a USD token, which the testnet has not named yet. Whitepaper v3.5 describes the protocol as built; what earlier versions described that is not built (Bitcoin and Solana bridges, cross-chain oracle transactions) is labelled planned or left out (v3.5 §12.2). Check claims against qrdx-node, qrdx-trade and qrdx-wallet docs, and docs.qrdx.org.
 - **No generated data.** Live numbers come from the testnet node and the trade API in the visitor's browser (`lib/live.ts`); an unreadable number shows as a dash.
 - **Links live in `lib/site.ts`** (apps, docs pages, socials, contact addresses). Docs links point at docs.qrdx.org (`/docs/...` paths).
 - **Theme**: monochrome tokens in `app/globals.css`, the same values as trade, explorer and the wallet (docs.qrdx.org still carries the earlier ink-and-bone tokens with Cherenkov blue). Shared page blocks are in `components/site/blocks.tsx`, motion helpers in `components/site/motion.tsx`.

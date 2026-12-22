@@ -23,7 +23,7 @@ Numbers on the site are read **in the visitor's browser** from testnet: the node
 | --- | --- |
 | `app/page.tsx` | Home: live blocks, a validator's ML-DSA-65 public key against secp256k1 to scale, the exchange and its markets, the apps, status, testnet endpoints |
 | `app/{trade,pools,stake,explorer,wallet,get-started,about,docs,contact}` | Product and information pages |
-| `app/whitepaper` | Reader for `public/QRDX-Whitepaper-v3.2.md` |
+| `app/whitepaper` | Reader for `public/QRDX-Whitepaper-v3.5.md` (copied from qrdx-node), with the PDFs of earlier versions |
 | `app/{terms,privacy}` | Legal (`components/LegalPage.tsx`) |
 | `components/site/blocks.tsx` | Shared blocks: `PageHero`, `Section`, `Feature`, `Note`, `ButtonLink`, `LiveTiles`, `LiveMarkets` |
 | `components/site/home.tsx` | The home page's live pieces |

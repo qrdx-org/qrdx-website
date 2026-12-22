@@ -11,7 +11,9 @@ import { Note, PageHero } from '@/components/site/blocks'
 import { docs } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const SOURCE = '/QRDX-Whitepaper-v3.2.md'
+const SOURCE = '/QRDX-Whitepaper-v3.5.md'
+const PDF = '/QRDX-Whitepaper-v3.5.pdf'
+const EARLIER = ['3.4', '3.2', '2.3', '2.0']
 
 interface Heading {
   id: string
@@ -35,7 +37,7 @@ export default function WhitepaperPage() {
   // Version and date as the document states them.
   const meta = useMemo(() => {
     const version = markdown?.match(/\*\*Version:\*\*\s*([^\n]+?)\s*$/m)?.[1]
-    const updated = markdown?.match(/\*\*Last Updated:\*\*\s*([^\n]+?)\s*$/m)?.[1]
+    const updated = markdown?.match(/\*\*(?:Date|Last Updated):\*\*\s*([^\n]+?)\s*$/m)?.[1]
     return { version, updated }
   }, [markdown])
 
@@ -64,7 +66,7 @@ export default function WhitepaperPage() {
         title="The QRDX protocol"
         actions={
           <>
-            <a href="/QRDX-Whitepaper-v3.2.pdf" download className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90">
+            <a href={PDF} download className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90">
               <Download className="h-4 w-4" /> PDF
             </a>
             <a href={SOURCE} download className="inline-flex items-center gap-2 rounded-lg border bg-card px-5 py-2.5 text-sm font-medium hover:bg-accent">
@@ -73,7 +75,7 @@ export default function WhitepaperPage() {
           </>
         }
       >
-        A quantum-resistant Layer-0 protocol with an integrated exchange, cross-chain oracle and asset shielding.
+        A post-quantum proof-of-stake chain with an integrated exchange, as built in node release 3.1.0.
         {meta.version && (
           <span className="mt-3 block text-sm">
             Version {meta.version}
@@ -82,13 +84,14 @@ export default function WhitepaperPage() {
         )}
         <span className="mt-1 block text-sm">
           Earlier versions:{' '}
-          <a href="/QRDX-Whitepaper-v2.3.pdf" className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground">
-            2.3
-          </a>
-          ,{' '}
-          <a href="/QRDX-Whitepaper-v2.0.pdf" className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground">
-            2.0
-          </a>{' '}
+          {EARLIER.map((v, i) => (
+            <span key={v}>
+              {i > 0 && ', '}
+              <a href={`/QRDX-Whitepaper-v${v}.pdf`} className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground">
+                {v}
+              </a>
+            </span>
+          ))}{' '}
           (PDF)
         </span>
       </PageHero>
@@ -96,7 +99,7 @@ export default function WhitepaperPage() {
       <div className="mx-auto max-w-7xl px-4 py-12">
         <div className="mx-auto mb-10 max-w-3xl">
           <Note title="Design and status">
-            The whitepaper describes the full design, including parts that are not built yet. What runs today, on testnet, is on the{' '}
+            This version describes the protocol as the node builds it today; §12 says what changed since earlier versions and what they described that is not built, and §13 is the roadmap. What runs on testnet now is on the{' '}
             <a href={docs.roadmap} className="text-primary hover:underline">
               status and roadmap
             </a>{' '}

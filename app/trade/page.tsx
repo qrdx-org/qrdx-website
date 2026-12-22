@@ -74,7 +74,7 @@ export default function TradePage() {
         </div>
         <div className="mt-12 max-w-3xl">
           <Note title="Testnet">
-            Trading is live on testnet, where tokens have no value. Perps collateral on testnet is native QRDX; mainnet will settle in a bridged USD stablecoin.
+            Trading is live on testnet, where tokens have no value. Perps settle in a USD token, never QRDX: mainnet in USDC bridged from Ethereum. The testnet has not named its USD token yet.
           </Note>
         </div>
       </Section>
